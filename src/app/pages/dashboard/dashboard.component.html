@@ -1,0 +1,71 @@
+<div @fadeSlide>
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-xl-3" *ngFor="let card of statCards">
+      <app-state-card [card]="card"></app-state-card>
+    </div>
+  </div>
+
+  <div class="filter-bar d-flex flex-wrap align-items-center gap-2 mb-3">
+    <div class="date-field d-flex align-items-center">
+      <span class="field-prefix">From:</span>
+      <p-calendar
+        [(ngModel)]="fromDate"
+        dateFormat="d/m/yy"
+        [showIcon]="true"
+        inputId="fromDate">
+      </p-calendar>
+    </div>
+
+    <div class="date-field d-flex align-items-center">
+      <span class="field-prefix">To:</span>
+      <p-calendar
+        [(ngModel)]="toDate"
+        dateFormat="d/m/yy"
+        [showIcon]="true"
+        inputId="toDate">
+      </p-calendar>
+    </div>
+
+    <p-dropdown
+      [options]="categories"
+      [(ngModel)]="selectedCategory"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select Category">
+    </p-dropdown>
+
+    <p-dropdown
+      [options]="services"
+      [(ngModel)]="selectedService"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Select Service">
+    </p-dropdown>
+
+    <button
+      type="button"
+      class="btn search-btn ms-md-auto"
+      (click)="applyFilters()">
+      Search
+    </button>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+      <app-analytics-chart
+        [darkMode]="darkMode"
+        [incomeData]="incomeSeries"
+        [outcomeData]="outcomeSeries">
+      </app-analytics-chart>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <app-revenue-donut
+        [darkMode]="darkMode"
+        [seriesData]="donutSeries">
+      </app-revenue-donut>
+    </div>
+  </div>
+
+  <app-transaction-report [transactions]="filteredTransactions"></app-transaction-report>
+</div>

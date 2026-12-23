@@ -1,0 +1,20 @@
+<div class="layout-wrapper">
+  <div class="mobile-backdrop d-lg-none" *ngIf="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+
+  <app-sidebar
+    [collapsed]="isSidebarCollapsed"
+    [mobileOpen]="isMobileMenuOpen"
+    [darkMode]="isDarkMode"
+    (toggleCollapse)="toggleDesktopSidebar()"
+    (closeMobile)="closeMobileMenu()"
+    (darkModeChange)="onToggleDarkMode($event)">
+  </app-sidebar>
+
+  <main class="main-panel flex-grow-1">
+    <app-header (menuClick)="toggleMobileMenu()" (searchChange)="onSearchChange($event)"></app-header>
+
+    <div class="content-body">
+      <app-dashboard [globalSearch]="searchTerm" [darkMode]="isDarkMode"></app-dashboard>
+    </div>
+  </main>
+</div>

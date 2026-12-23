@@ -1,0 +1,25 @@
+<div class="chart-card h-100 d-flex flex-column justify-content-between">
+  <h2 class="chart-title mb-3">Revenue by Category</h2>
+
+  <div class="my-auto">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [labels]="chartOptions.labels"
+      [colors]="chartOptions.colors"
+      [stroke]="chartOptions.stroke"
+      [dataLabels]="chartOptions.dataLabels"
+      [plotOptions]="chartOptions.plotOptions"
+      [legend]="chartOptions.legend">
+    </apx-chart>
+  </div>
+
+  <div class="row g-2 mt-3 px-2">
+    <div class="col-6" *ngFor="let item of services">
+      <div class="legend-item">
+        <span class="dot" [style.backgroundColor]="item.color"></span>
+        <span>{{ item.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>

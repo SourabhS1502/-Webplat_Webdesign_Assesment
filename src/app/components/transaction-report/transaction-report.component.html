@@ -1,0 +1,40 @@
+<div class="report-card">
+  <h2 class="section-title mb-3">Transaction Report</h2>
+
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th class="text-end">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of transactions">
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="tx-avatar" [style.backgroundColor]="tx.avatarBg">{{ tx.name[0] }}</span>
+              <span class="fw-medium">{{ tx.name }}</span>
+            </div>
+          </td>
+          <td class="text-muted-cell">{{ tx.date }}</td>
+          <td class="fw-semibold">{{ tx.amount | currency:'USD':'symbol':'1.2-2' }}</td>
+          <td class="text-end">
+            <span class="status-pill"
+              [class.completed]="tx.status === 'Completed'"
+              [class.in-progress]="tx.status === 'In Progress'"
+              [class.pending]="tx.status === 'Pending'">
+              {{ tx.status }}
+            </span>
+          </td>
+        </tr>
+
+        <tr *ngIf="!transactions.length">
+          <td colspan="4" class="text-center py-4 text-muted-cell">No matching transactions found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<aside
+  class="sidebar"
+  [class.is-collapsed]="collapsed"
+  [class.is-mobile-open]="mobileOpen">
+
+  <button
+    type="button"
+    class="collapse-btn"
+    (click)="onToggleClick()"
+    [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+    <i class="pi" [ngClass]="collapsed ? 'pi-angle-right' : 'pi-angle-left'"></i>
+  </button>
+
+  <div class="sidebar-inner d-flex flex-column h-100">
+    <div class="brand-row d-flex align-items-center gap-2">
+      <div class="brand-logo">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="brand-name" *ngIf="!collapsed">Logoipsum</span>
+    </div>
+
+    <nav class="nav-group mt-4">
+      <button
+        type="button"
+        *ngFor="let item of mainNav"
+        class="nav-item-btn"
+        [class.active]="activeMenu === item.label"
+        (click)="selectMenu(item.label)">
+        <i [class]="item.icon"></i>
+        <span *ngIf="!collapsed">{{ item.label }}</span>
+      </button>
+    </nav>
+
+    <hr class="nav-divider" />
+
+    <nav class="nav-group">
+      <button
+        type="button"
+        *ngFor="let item of secondaryNav"
+        class="nav-item-btn"
+        [class.active]="activeMenu === item.label"
+        (click)="selectMenu(item.label)">
+        <i [class]="item.icon"></i>
+        <span *ngIf="!collapsed">{{ item.label }}</span>
+      </button>
+
+      <div class="nav-item-btn dark-mode-row" (click)="onDarkModeToggle()">
+        <i class="pi pi-moon"></i>
+        <span *ngIf="!collapsed" class="flex-grow-1 text-start">Dark Mode</span>
+        <label class="switch" *ngIf="!collapsed" (click)="$event.stopPropagation()">
+          <input type="checkbox" [checked]="darkMode" (change)="onDarkModeToggle()">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </nav>
+
+    <div class="user-profile mt-auto d-flex align-items-center gap-2">
+      <div class="avatar-circle">
+        <i class="pi pi-image"></i>
+      </div>
+      <div class="user-meta flex-grow-1" *ngIf="!collapsed">
+        <div class="user-name">Ismail bin mail</div>
+        <div class="user-role">UI Designer</div>
+      </div>
+      <i class="pi pi-angle-down text-muted" *ngIf="!collapsed"></i>
+    </div>
+  </div>
+</aside>

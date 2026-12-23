@@ -1,0 +1,94 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "primeng/resources/themes/lara-light-indigo/theme.css";
+@import "primeng/resources/primeng.min.css";
+@import "primeicons/primeicons.css";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-sidebar: #f3f0ff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f9fb;
+  --border-light: #ebedf2;
+  --text-dark: #1d1e2c;
+  --text-muted: #7c8293;
+  --accent-purple: #623cea;
+  --accent-purple-hover: #522ed6;
+}
+
+body.dark-theme {
+  --bg-page: #13141f;
+  --bg-sidebar: #1b1c2d;
+  --bg-card: #1f2133;
+  --bg-input: #27293d;
+  --border-light: #2e3148;
+  --text-dark: #f2f3f8;
+  --text-muted: #9da3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-bar .p-calendar .p-inputtext {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+  padding: 6px 4px;
+  width: 92px;
+  box-shadow: none;
+}
+
+.filter-bar .p-calendar .p-inputtext:focus {
+  box-shadow: none;
+}
+
+.filter-bar .p-calendar .p-datepicker-trigger {
+  background: transparent;
+  border: none;
+  color: var(--text-dark);
+  padding: 0 6px;
+  width: auto;
+}
+
+.filter-bar .p-calendar .p-datepicker-trigger:hover,
+.filter-bar .p-calendar .p-datepicker-trigger:focus {
+  background: transparent;
+  color: var(--accent-purple);
+  box-shadow: none;
+}
+
+.filter-bar .p-dropdown {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-card);
+  min-width: 155px;
+  height: 38px;
+  align-items: center;
+  box-shadow: none;
+}
+
+.filter-bar .p-dropdown .p-dropdown-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 7px 12px;
+}
+
+.filter-bar .p-dropdown .p-dropdown-trigger {
+  width: 32px;
+  color: var(--text-muted);
+}
+
+.filter-bar .p-dropdown:not(.p-disabled).p-focus {
+  border-color: var(--accent-purple);
+  box-shadow: none;
+}

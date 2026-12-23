@@ -1,0 +1,25 @@
+.layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  position: relative;
+}
+
+.main-panel {
+  min-width: 0;
+  padding: 24px 28px;
+  transition: all 0.25s ease;
+}
+
+.mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1030;
+}
+
+@media (max-width: 768px) {
+  .main-panel {
+    padding: 16px;
+  }
+}

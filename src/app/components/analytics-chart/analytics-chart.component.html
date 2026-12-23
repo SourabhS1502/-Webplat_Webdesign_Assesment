@@ -1,0 +1,36 @@
+<div class="chart-card h-100 d-flex flex-column">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h2 class="chart-title mb-0">Analytics</h2>
+    <div class="d-flex align-items-center gap-4">
+      <span class="legend-item">
+        <span class="legend-dot income"></span> Income
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot outcome"></span> Outcome
+      </span>
+    </div>
+  </div>
+
+  <div class="flex-grow-1">
+    <apx-chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [plotOptions]="chartOptions.plotOptions"
+      [dataLabels]="chartOptions.dataLabels"
+      [stroke]="chartOptions.stroke"
+      [xaxis]="chartOptions.xaxis"
+      [yaxis]="chartOptions.yaxis"
+      [grid]="chartOptions.grid"
+      [colors]="chartOptions.colors"
+      [legend]="chartOptions.legend">
+    </apx-chart>
+  </div>
+
+  <div class="timeline-track d-flex align-items-center gap-2 mt-1">
+    <i class="pi pi-caret-left track-arrow"></i>
+    <div class="track-bar flex-grow-1">
+      <div class="track-thumb"></div>
+    </div>
+    <i class="pi pi-caret-right track-arrow"></i>
+  </div>
+</div>

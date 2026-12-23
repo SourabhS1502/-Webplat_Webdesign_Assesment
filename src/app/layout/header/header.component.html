@@ -1,0 +1,22 @@
+<header class="dashboard-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div class="d-flex align-items-center gap-2">
+    <button
+      type="button"
+      class="btn mobile-menu-btn d-lg-none"
+      (click)="menuClick.emit()"
+      aria-label="Open navigation">
+      <i class="pi pi-bars"></i>
+    </button>
+    <h1 class="page-title mb-0">Dashboard</h1>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search for anything...."
+      [(ngModel)]="searchText"
+      (ngModelChange)="onSearchInput()" />
+    <i class="pi pi-search search-icon"></i>
+  </div>
+</header>
